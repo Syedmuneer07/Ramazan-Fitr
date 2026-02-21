@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ramzan-ul-Mubarak Duas</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu&family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============== CSS Variables ============== */
+      :root {
+        --primary-gold: #ffd369;
+        --secondary-gold: #f4d03f;
+        --text-light: #f8f9fa;
+        --text-muted: rgba(255, 255, 255, 0.75);
+        --card-bg: rgba(255, 255, 255, 0.08);
+        --card-border: rgba(255, 255, 255, 0.12);
+        --card-hover: rgba(255, 255, 255, 0.15);
+        --glow-color: rgba(255, 211, 105, 0.3);
+        --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.3);
+        --shadow-strong: 0 12px 40px rgba(0, 0, 0, 0.5);
+        --radius-sm: 12px;
+        --radius-md: 18px;
+        --radius-lg: 24px;
+        --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      /* ============== Base Styles ============== */
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+        background: linear-gradient(135deg, #0a1628 0%, #1a2a4a 50%, #0d1f3c 100%);
+        background-attachment: fixed;
+        color: var(--text-light);
+        min-height: 100vh;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      /* Animated background pattern */
+      body::before {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-image: 
+          radial-gradient(circle at 20% 80%, rgba(255, 211, 105, 0.08) 0%, transparent 50%),
+          radial-gradient(circle at 80% 20%, rgba(100, 200, 255, 0.06) 0%, transparent 50%),
+          radial-gradient(circle at 40% 40%, rgba(255, 150, 100, 0.04) 0%, transparent 40%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* ============== Container ============== */
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 24px;
+      }
+
+      /* ============== Header ============== */
+      .header {
+        text-align: center;
+        margin-bottom: 50px;
+        animation: fadeInDown 0.8s ease-out;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header-icon {
+        font-size: 48px;
+        margin-bottom: 12px;
+        display: block;
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.08); }
+      }
+
+      .header h1 {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 600;
+        background: linear-gradient(135deg, var(--primary-gold) 0%, var(--secondary-gold) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-shadow: 0 2px 30px rgba(255, 211, 105, 0.3);
+        letter-spacing: 1px;
+      }
+
+      .header-subtitle {
+        color: var(--text-muted);
+        font-size: 1rem;
+        margin-top: 8px;
+        font-weight: 300;
+      }
+
+      /* ============== Section Titles ============== */
+      .section-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 50px 0 28px 0;
+        padding-bottom: 14px;
+        border-bottom: 2px solid var(--card-border);
+        position: relative;
+      }
+
+      .section-title::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 60px;
+        height: 2px;
+        background: linear-gradient(90deg, var(--primary-gold), transparent);
+      }
+
+      .section-icon {
+        font-size: 1.5rem;
+      }
+
+      .section-title h2 {
+        margin: 0;
+        font-size: 1.4rem;
+        font-weight: 500;
+        color: var(--text-light);
+        letter-spacing: 0.5px;
+      }
+
+      /* ============== Duas Grid ============== */
+      .duas-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+        gap: 24px;
+      }
+
+      /* ============== Dua Cards ============== */
+      .dua-card {
+        background: linear-gradient(145deg, var(--card-bg), rgba(255, 255, 255, 0.04));
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-md);
+        padding: 28px 24px;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+        backdrop-filter: blur(10px);
+      }
+
+      .dua-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, var(--primary-gold), transparent);
+        opacity: 0;
+        transition: var(--transition-smooth);
+      }
+
+      .dua-card:hover {
+        transform: translateY(-6px);
+        background: var(--card-hover);
+        border-color: rgba(255, 211, 105, 0.25);
+        box-shadow: 
+          var(--shadow-strong),
+          0 0 30px var(--glow-color);
+      }
+
+      .dua-card:hover::before {
+        opacity: 1;
+      }
+
+      .dua-card:nth-child(1) { animation: fadeInUp 0.6s ease-out 0.1s both; }
+      .dua-card:nth-child(2) { animation: fadeInUp 0.6s ease-out 0.2s both; }
+      .dua-card:nth-child(3) { animation: fadeInUp 0.6s ease-out 0.3s both; }
+      .dua-card:nth-child(4) { animation: fadeInUp 0.6s ease-out 0.4s both; }
+      .dua-card:nth-child(5) { animation: fadeInUp 0.6s ease-out 0.5s both; }
+      .dua-card:nth-child(6) { animation: fadeInUp 0.6s ease-out 0.6s both; }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ============== Arabic Text ============== */
+      .arabic {
+        font-family: 'Amiri', 'Traditional Arabic', serif;
+        font-size: 1.5rem;
+        direction: rtl;
+        text-align: right;
+        color: var(--primary-gold);
+        margin-bottom: 16px;
+        line-height: 2;
+        font-weight: 400;
+        letter-spacing: 1px;
+      }
+
+      /* ============== Transliteration ============== */
+      .transliteration {
+        font-style: normal;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-weight: 300;
+        line-height: 1.7;
+        position: relative;
+        padding-left: 16px;
+        border-left: 2px solid var(--card-border);
+      }
+
+      /* ============== Urdu Text ============== */
+      .urdu {
+        font-family: 'Noto Nastaliq Urdu', 'Urdu Nastaliq', serif;
+        direction: rtl;
+        text-align: right;
+        font-size: 1.1rem;
+        line-height: 2.2;
+        color: #c8e6ff;
+        margin-top: 12px;
+      }
+
+      /* ============== Zikr Cards ============== */
+      .zikr-card {
+        background: linear-gradient(145deg, var(--card-bg), rgba(255, 255, 255, 0.04));
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-sm);
+        padding: 20px;
+        text-align: center;
+        transition: var(--transition-smooth);
+        position: relative;
+      }
+
+      .zikr-card::before {
+        content: '✧';
+        position: absolute;
+        top: 8px;
+        left: 12px;
+        color: var(--primary-gold);
+        font-size: 0.8rem;
+        opacity: 0.6;
+      }
+
+      .zikr-card:hover {
+        transform: translateY(-4px);
+        background: var(--card-hover);
+        border-color: rgba(255, 211, 105, 0.3);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+      }
+
+      .zikr-card .transliteration {
+        border: none;
+        padding: 0;
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: var(--text-light);
+      }
+
+      /* ============== Special Duas Flex Block ============== */
+      .special-duas-flex {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .special-dua-card {
+        flex: 1 1 300px;
+        min-width: 280px;
+      }
+
+      .dua-label {
+        display: inline-block;
+        margin-top: 16px;
+        padding: 6px 16px;
+        background: rgba(255, 211, 105, 0.15);
+        border: 1px solid rgba(255, 211, 105, 0.3);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--primary-gold);
+        text-align: center;
+      }
+
+      /* ============== Urdu Duas List ============== */
+      .urdu-duas-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .urdu-duas-list li {
+        position: relative;
+        padding: 14px 0 14px 28px;
+        border-bottom: 1px solid var(--card-border);
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        transition: var(--transition-smooth);
+      }
+
+      .urdu-duas-list li:last-child {
+        border-bottom: none;
+      }
+
+      .urdu-duas-list li::before {
+        content: '☪';
+        position: absolute;
+        left: 0;
+        color: var(--primary-gold);
+        font-size: 0.9rem;
+      }
+
+      .urdu-duas-list li:hover {
+        color: var(--text-light);
+        padding-left: 35px;
+        background: rgba(255, 211, 105, 0.05);
+        border-radius: 8px;
+      }
+
+      /* ============== Scrollbar ============== */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(180deg, var(--primary-gold), var(--secondary-gold));
+        border-radius: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--primary-gold);
+      }
+
+      /* ============== Selection ============== */
+      ::selection {
+        background: rgba(255, 211, 105, 0.3);
+        color: var(--text-light);
+      }
+
+      /* ============== Responsive Breakpoints ============== */
+      
+      /* Large Desktop */
+      @media (max-width: 1400px) {
+        .container {
+          max-width: 1000px;
+        }
+      }
+
+      /* Tablet Landscape */
+      @media (max-width: 1024px) {
+        .container {
+          padding: 32px 20px;
+        }
+        
+        .duas-grid {
+          grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+          gap: 20px;
+        }
+        
+        .header h1 {
+          font-size: 2rem;
+        }
+      }
+
+      /* Tablet Portrait */
+      @media (max-width: 768px) {
+        .container {
+          padding: 24px 16px;
+          margin: 0;
+          max-width: 100%;
+        }
+        
+        .header {
+          margin-bottom: 36px;
+        }
+        
+        .header-icon {
+          font-size: 40px;
+        }
+        
+        .header h1 {
+          font-size: 1.6rem;
+        }
+        
+        .header-subtitle {
+          font-size: 0.9rem;
+        }
+        
+        .section-title {
+          margin: 36px 0 20px 0;
+        }
+        
+        .section-title h2 {
+          font-size: 1.2rem;
+        }
+        
+        .duas-grid {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+        
+        .dua-card {
+          padding: 20px 18px;
+        }
+        
+        .arabic {
+          font-size: 1.25rem;
+          line-height: 1.9;
+        }
+        
+        .transliteration {
+          font-size: 0.9rem;
+        }
+        
+        .urdu {
+          font-size: 1rem;
+        }
+      }
+
+      /* Large Mobile */
+      @media (max-width: 480px) {
+        .container {
+          padding: 20px 14px;
+        }
+        
+        .header h1 {
+          font-size: 1.4rem;
+        }
+        
+        .header-icon {
+          font-size: 36px;
+        }
+        
+        .section-title h2 {
+          font-size: 1.1rem;
+        }
+        
+        .section-icon {
+          font-size: 1.2rem;
+        }
+        
+        .arabic {
+          font-size: 1.1rem;
+        }
+        
+        .transliteration {
+          font-size: 0.85rem;
+        }
+        
+        .urdu {
+          font-size: 0.95rem;
+        }
+        
+        .zikr-card .transliteration {
+          font-size: 1rem;
+        }
+        
+        .urdu-duas-list li {
+          font-size: 0.88rem;
+          padding: 12px 0 12px 24px;
+        }
+        
+        .urdu-duas-list li:hover {
+          padding-left: 30px;
+        }
+      }
+
+      /* Small Mobile */
+      @media (max-width: 360px) {
+        .container {
+          padding: 16px 12px;
+        }
+        
+        .header h1 {
+          font-size: 1.2rem;
+        }
+        
+        .header-subtitle {
+          font-size: 0.8rem;
+        }
+        
+        .section-title h2 {
+          font-size: 1rem;
+        }
+        
+        .arabic {
+          font-size: 1rem;
+        }
+        
+        .transliteration {
+          font-size: 0.8rem;
+        }
+      }
+
+      /* ============== Print Styles ============== */
+      @media print {
+        body {
+          background: white;
+          color: black;
+        }
+        
+        .container {
+          max-width: 100%;
+          padding: 20px;
+        }
+        
+        .dua-card, .zikr-card {
+          background: white;
+          border: 1px solid #ddd;
+          break-inside: avoid;
+        }
+        
+        .arabic {
+          color: #333;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header class="header">
+        <span class="header-icon">🌙</span>
+        <h1>Ramzan-ul-Mubarak ki Duaen</h1>
+        <p class="header-subtitle">Collection of blessed prayers for the holy month</p>
+      </header>
+
+      <!-- ================= Arabic Duas ================= -->
+      <div class="section-title">
+        <span class="section-icon">📖</span>
+        <h2>Blessed Duas</h2>
+      </div>
+      <div class="duas-grid">
+        <div class="dua-card">
+          <div class="arabic">
+            يَا وَاسِعَ الْفَضْلِ وَيَا وَاسِعَ الْمَغْفِرَةِ اغْفِرْ لَنَا
+          </div>
+          <div class="transliteration">
+            Ya Wāsi‘al-Fadli wa Yā Wāsi‘al-Maghfirah, ighfir lanā.
+          </div>
+        </div>
+        <div class="dua-card">
+          <div class="arabic">
+            اللَّهُمَّ اغْفِرْ لَنَا ذُنُوبَنَا يَا رَبَّ الْعَالَمِينَ
+          </div>
+          <div class="transliteration">
+            Allāhumma ighfir lanā dhunūbanā yā Rabbal-‘ālamīn.
+          </div>
+        </div>
+        <div class="dua-card">
+          <div class="arabic">
+            اللَّهُمَّ ارْحَمْنَا يَا أَرْحَمَ الرَّاحِمِينَ
+          </div>
+          <div class="transliteration">
+            Allāhumma irhamnā yā Arhamar-Rāhimīn.
+          </div>
+        </div>
+        <div class="dua-card">
+          <div class="arabic">
+            اللَّهُمَّ قِنَا عَذَابَ النَّارِ وَادْخِلْنَا الْجَنَّةَ مَعَ
+            الْأَبْرَارِ
+          </div>
+          <div class="transliteration">
+            Allāhumma qinā ‘adhāban-nār wa adkhilnal-jannah ma‘al-abrār.
+          </div>
+        </div>
+        <div class="dua-card">
+          <div class="arabic">
+            اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي
+          </div>
+          <div class="transliteration">
+            Allāhumma innaka ‘afuwwun tuhibbul-‘afwa fa‘fu ‘annī.
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= Zikr Reminder ================= -->
+      <div class="section-title">
+        <span class="section-icon">🕋</span>
+        <h2>Zikr Reminder</h2>
+      </div>
+      <div class="duas-grid">
+        <div class="zikr-card">
+          <div class="transliteration">Subhan Allah</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Alhamdulillah</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Allahu Akbar</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Astagfirullah</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Subhanallah wabihamdihi</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Hasbunallah wa ni'mal wakeel</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Subhanallahil azeem</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">La hawla wala quwwata illah billah</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Allahumma inni Asalukal jannah</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Allahumma Ajirni minan naar</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">La ilaha illallah Muhammadur Rasulullah</div>
+        </div>
+        <div class="zikr-card">
+          <div class="transliteration">Allahumma inni asalukal afiyah</div>
+        </div>
+      </div>
+
+      <!-- ================= Special Duas Block (Flex) ================= -->
+      <div class="section-title">
+        <span class="section-icon">🤲</span>
+        <h2>Special Duas</h2>
+      </div>
+      <div class="special-duas-flex">
+        <!-- Ayat ul Kursi -->
+        <div class="dua-card special-dua-card">
+          <div class="arabic">
+            اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ
+            سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ
+            مَنْ ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ يَعْلَمُ مَا
+            بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ
+            عِلْمِهِ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ
+            وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ
+          </div>
+          <div class="transliteration">
+            Allahu la ilaha illa Huwa, Al-Hayyul-Qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnihi. Ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bishay'in min 'ilmihi illa bima sha'a. Wasi'a kursiyyuhu as-samawati wal-ard, wa la ya'uduhu hifzuhuma wa Huwal 'Aliyyul-Adheem.
+          </div>
+          <div class="dua-label">Ayat ul Kursi</div>
+        </div>
+
+        <!-- Dua-e-Qunoot -->
+        <div class="dua-card special-dua-card">
+          <div class="arabic">
+            اللَّهُمَّ إِنَّا نَسْتَعِينُكَ وَنَسْتَغْفِرُكَ وَنُؤْمِنُ بِكَ
+            وَنَتَوَكَّلُ عَلَيْكَ وَنُثْنِي عَلَيْكَ الْخَيْرَ وَنَشْكُرُكَ
+            وَلَا نَكْفُرُكَ وَنَخْلَعُ وَنَتْرُكُ مَنْ يَفْجُرُكَ
+          </div>
+          <div class="transliteration">
+            Allāhumma innā nasta‘īnuka wa nastaghfiruka wa nu’minu bika wa natawakkalu ‘alayk, wa nuthnī ‘alaykal-khayr wa nashkuruka wa lā nakfuruk, wa nakhla‘u wa natruku man yafjuruk.
+          </div>
+          <div class="dua-label">Dua-e-Qunoot</div>
+        </div>
+
+        <!-- Taraweeh Tasbeeh -->
+        <div class="dua-card special-dua-card">
+          <div class="arabic">
+            سُبْحَانَ الْمَلِكِ الْقُدُّوسِ سُبْحَانَ ذِي الْمُلْكِ
+            وَالْمَلَكُوتِ سُبْحَانَ ذِي الْعِزَّةِ وَالْعَظَمَةِ وَالْهَيْبَةِ
+            وَالْقُدْرَةِ وَالْكِبْرِيَاءِ وَالْجَبَرُوتِ سُبْحَانَ الْمَلِكِ
+            الْحَيِّ رَبُّنَا وَرَبُّ الْمَلَائِكَةِ وَالرُّوحِ
+          </div>
+          <div class="transliteration">
+            Subhānal-Malikil-Quddūs, Subhāna dhil-mulki wal-malakūt, Subhāna dhil-‘izzati wal-‘azamah wal-haybah wal-qudrah wal-kibriyā’ wal-jabarūt, Subhānal-Malikal-Hayy, Rabbunā wa Rabbul-malā’ikati war-rūh.
+          </div>
+          <div class="dua-label">Taraweeh Tasbeeh</div>
+        </div>
+      </div>
+
+      <!-- ================= Urdu Duas ================= -->
+      <div class="section-title">
+        <span class="section-icon">🌿</span>
+        <h2>Duas Before Iftar</h2>
+      </div>
+      <div class="duas-grid">
+        <div class="zikr-card"><span>Allah hamein kaamil imaan naseeb farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein poori hidayat ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein is Ramzan ki rehmaton aur barkaton se mala maal farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein sehat, tandurusti aur rozi mein barkat ata farma.</span></div>
+        <div class="zikr-card"><span>Allah deen-e-Islam ke ahkaam par mukammal taur par chalne wala bana de.</span></div>
+        <div class="zikr-card"><span>Allah hamein sach bolne aur jhoot se bachne ki taufeeq ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein gunahon se bachne ki taufeeq ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein apne gusse par qabu paane ki taufeeq ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein apni ibadat mein ikhlaas ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein duniya aur aakhirat ki bhalai ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein takabbur, hasad aur bughz se mehfooz farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein shaitaan aur nafs ke shar se mehfooz farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein walidain ka farmabardar bana.</span></div>
+        <div class="zikr-card"><span>Allah hamein Rasool-e-Paak ﷺ ke tareeqe par chalne ki taufeeq ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein Qayamat ke din Huzoor ﷺ ki shafaat naseeb farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein maut ki sakhti aur qabar ke azaab se bacha.</span></div>
+        <div class="zikr-card"><span>Allah hamein Munkar Nakeer ke sawalaat aasaan farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein Qayamat ki garmi aur Jahannum ki aag se mehfooz farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein Jannat-ul-Firdous mein jagah ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamaare aamaal naama daahine haath mein ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein Laylatul Qadr naseeb farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein Hajj-e-Maqbool wa Mabrur naseeb farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein karz, tangdasti aur pareshani se nijaat ata farma.</span></div>
+        <div class="zikr-card"><span>Allah hamaare sagheera aur kabeera gunah maaf farma.</span></div>
+        <div class="zikr-card"><span>Allah Tamaam Momineen wa Mominaat par apni rehmat nazil farma.</span></div>
+        <div class="zikr-card"><span>Allah hamein apni raza aur muhabbat naseeb farma.</span></div>
+        <div class="zikr-card"><span>Allah hamaare dilon ko noor-e-imaan se roshan farma.</span></div>
+      </div>
+    </div>
+  </body>
+</html>
